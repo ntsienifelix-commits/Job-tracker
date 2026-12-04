@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JobFlow Pro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
+<header class="top">
+  <div class="brand"><span class="mark"></span>JobFlow<small>Pro</small></div>
+  <div class="actions">
+    <button id="demoBtn" class="btn">Run demo</button>
+    <button id="exportBtn" class="btn">CSV</button>
+    <button id="backupBtn" class="btn">Backup</button>
+    <label class="btn" for="importFile">Import</label>
+    <input id="importFile" type="file" accept=".json" hidden>
+    <button id="resetBtn" class="btn danger">Reset</button>
+    <button id="themeBtn" class="btn" title="Toggle theme">Theme</button>
+  </div>
+</header>
+
+<main>
+  <div id="alertArea"></div>
+
+  <section class="stats">
+    <div class="stat"><span>Applications</span><b id="sApps">0</b></div>
+    <div class="stat"><span>Interview rate</span><b id="sInt">0%</b></div>
+    <div class="stat"><span>Offer rate</span><b id="sOffer">0%</b></div>
+    <div class="stat"><span>Vs market pay</span><b id="sRaise">--</b><i class="bar"><u id="sRaiseBar"></u></i></div>
+    <div class="stat chart"><canvas id="chart"></canvas></div>
+  </section>
+
+  <section class="panel" id="step1">
+    <h3>Add application</h3>
+    <div class="form">
+      <select id="company"></select>
+      <select id="role"></select>
+      <input id="jobUrl" placeholder="Job URL">
+      <input id="nextDate" type="date" title="Next action date">
+      <input id="salaryOffered" type="number" min="0" placeholder="Salary (R/month)">
+      <select id="referral"></select>
+      <input id="matchScore" type="number" min="0" max="100" placeholder="Match % (auto)">
+      <select id="tag"></select>
+      <select id="notesTpl"></select>
+      <input id="notes" placeholder="Notes">
+      <button id="addBtn" class="btn primary">Simulate + Add</button>
+    </div>
+    <div id="marketCard" class="market"></div>
+  </section>
+
+  <section id="board" class="board"></section>
+</main>
+
+<div id="jobModal" class="modal">
+  <div class="sheet">
+    <h3 id="mTitle"></h3>
+    <div id="mBody"></div>
+    <div class="row">
+      <button id="delBtn" class="btn danger">Delete</button>
+      <button id="closeBtn" class="btn">Close</button>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+<script src="java.js"></script>
+</body>
+</html>
